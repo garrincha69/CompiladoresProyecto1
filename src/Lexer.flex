@@ -34,7 +34,7 @@ import java_cup.runtime.Symbol;
 
 /* ===== MACROS (definiciones regulares) ===== */
 
-
+ID = [a-zA-Z_][a-zA-Z0-9_]*
 %%
 
 /* ===== COMÚN: espacios en blanco ===== */
@@ -47,7 +47,7 @@ import java_cup.runtime.Symbol;
 
 
 /* ===== BLOQUE A: identificadores ===== */
-
+{ID}    { return symbol(sym.IDENTIFICADOR, yytext()); }
 
 /* ===== BLOQUE A: literales ===== */
 
