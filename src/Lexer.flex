@@ -44,6 +44,7 @@ L_CHAR = '[^'\n\r]'
 L_STRING = \"[^\"\n\r]*\"
 COMENTARIO_LINEA = \|.*
 COMENTARIO_MULTILINEA = \¡[^!]*\!
+ERROR = .+
 %%
 
 /* ===== COMÚN: espacios en blanco ===== */
@@ -71,4 +72,4 @@ COMENTARIO_MULTILINEA = \¡[^!]*\!
 
 
 /* ===== ERRORES (A, Fase 2): siempre de último ===== */
-
+{ERROR} {}
