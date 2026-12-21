@@ -1,0 +1,6 @@
+glob loc gift navidad coal
+show get
+if elif else switch
+loop exit when end
+return break
+mod pot
