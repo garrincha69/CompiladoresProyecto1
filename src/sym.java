@@ -8,55 +8,63 @@ public class sym {
   /* terminals */
   public static final int WHEN = 15;
   public static final int SHOW = 7;
-  public static final int L_STRING = 50;
-  public static final int INDICE_ABRE = 42;
-  public static final int FIN_EXPRESION = 38;
-  public static final int DIFERENTE = 33;
-  public static final int RESTA = 20;
-  public static final int DIVISION_ENTERA = 23;
-  public static final int INDICE_CIERRA = 43;
-  public static final int L_FLOTANTE = 48;
-  public static final int PAREN_CIERRA = 45;
-  public static final int IDENTIFICADOR = 46;
-  public static final int AND = 34;
-  public static final int IGUAL = 32;
-  public static final int L_CHAR = 49;
-  public static final int L_ENTERO = 47;
+  public static final int L_STRING = 57;
+  public static final int CASO = 24;
+  public static final int INDICE_ABRE = 49;
+  public static final int FIN_EXPRESION = 45;
+  public static final int DIFERENTE = 40;
+  public static final int RESTA = 27;
+  public static final int DIVISION_ENTERA = 30;
+  public static final int INDICE_CIERRA = 50;
+  public static final int L_FLOTANTE = 55;
+  public static final int PAREN_CIERRA = 52;
+  public static final int IDENTIFICADOR = 53;
+  public static final int AND = 41;
+  public static final int IGUAL = 39;
+  public static final int L_CHAR = 56;
+  public static final int L_ENTERO = 54;
   public static final int COAL = 6;
-  public static final int BLOQUE_CIERRA = 41;
-  public static final int OR = 35;
+  public static final int BLOQUE_CIERRA = 48;
+  public static final int OR = 42;
   public static final int GET = 8;
   public static final int NAVIDAD = 5;
-  public static final int INCREMENTO = 26;
-  public static final int SUMA = 19;
+  public static final int INCREMENTO = 33;
+  public static final int SUMA = 26;
   public static final int LOOP = 13;
   public static final int EXIT = 14;
   public static final int IF = 9;
+  public static final int T_CHAR = 22;
   public static final int EOF = 0;
   public static final int RETURN = 17;
-  public static final int DECREMENTO = 27;
+  public static final int DECREMENTO = 34;
   public static final int error = 1;
-  public static final int COMA = 39;
-  public static final int NEGACION = 36;
-  public static final int MODULO = 24;
-  public static final int MENOR = 29;
+  public static final int COMA = 46;
+  public static final int NEGACION = 43;
+  public static final int MODULO = 31;
+  public static final int MENOR = 36;
   public static final int BREAK = 18;
-  public static final int ASIGNACION = 37;
+  public static final int ASIGNACION = 44;
   public static final int SWITCH = 12;
-  public static final int MAYOR = 28;
-  public static final int POTENCIA = 25;
-  public static final int PAREN_ABRE = 44;
+  public static final int MAYOR = 35;
+  public static final int T_STRING = 23;
+  public static final int POTENCIA = 32;
+  public static final int PAREN_ABRE = 51;
   public static final int LOC = 3;
   public static final int ELSE = 11;
-  public static final int MAYOR_IGUAL = 30;
+  public static final int T_BOOLEANO = 21;
+  public static final int MAYOR_IGUAL = 37;
   public static final int END = 16;
+  public static final int BOOLEANO = 58;
+  public static final int T_FLOTANTE = 20;
   public static final int GLOB = 2;
-  public static final int MENOR_IGUAL = 31;
-  public static final int DIVISION = 22;
+  public static final int MENOR_IGUAL = 38;
+  public static final int DIVISION = 29;
+  public static final int DEFECTO = 25;
   public static final int GIFT = 4;
   public static final int ELIF = 10;
-  public static final int BLOQUE_ABRE = 40;
-  public static final int MULTIPLICACION = 21;
+  public static final int T_ENTERO = 19;
+  public static final int BLOQUE_ABRE = 47;
+  public static final int MULTIPLICACION = 28;
   public static final String[] terminalNames = new String[] {
   "EOF",
   "error",
@@ -77,6 +85,13 @@ public class sym {
   "END",
   "RETURN",
   "BREAK",
+  "T_ENTERO",
+  "T_FLOTANTE",
+  "T_BOOLEANO",
+  "T_CHAR",
+  "T_STRING",
+  "CASO",
+  "DEFECTO",
   "SUMA",
   "RESTA",
   "MULTIPLICACION",
@@ -108,7 +123,8 @@ public class sym {
   "L_ENTERO",
   "L_FLOTANTE",
   "L_CHAR",
-  "L_STRING"
+  "L_STRING",
+  "BOOLEANO"
   };
 }
 

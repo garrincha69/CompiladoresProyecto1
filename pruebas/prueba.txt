@@ -9,3 +9,9 @@ mod pot
 є э ʃ ʅ
 λ θ Σ
 ¿loop»?
+cant rom bul chant cad
+caso casof
++ - * / // ++ --
++++ /// ---
+< <= > >= == <>
+<<= >>= <>==
