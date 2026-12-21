@@ -35,7 +35,7 @@ public class Lexer implements java_cup.runtime.Scanner {
   private static final int [] ZZ_CMAP_TOP = zzUnpackcmap_top();
 
   private static final String ZZ_CMAP_TOP_PACKED_0 =
-    "\1\0\u10ff\u0100";
+    "\1\0\37\u0100\1\u0200\267\u0100\10\u0300\u1020\u0100";
 
   private static int [] zzUnpackcmap_top() {
     int [] result = new int[4352];
@@ -63,14 +63,15 @@ public class Lexer implements java_cup.runtime.Scanner {
   private static final int [] ZZ_CMAP_BLOCKS = zzUnpackcmap_blocks();
 
   private static final String ZZ_CMAP_BLOCKS_PACKED_0 =
-    "\11\0\1\1\1\2\1\0\1\1\1\2\22\0\1\1"+
-    "\1\0\1\3\4\0\1\4\6\0\1\5\1\0\1\6"+
-    "\11\7\7\0\32\10\4\0\1\10\1\0\1\11\3\10"+
-    "\1\12\1\13\5\10\1\14\5\10\1\15\1\16\1\17"+
-    "\1\20\5\10\u0185\0";
+    "\11\0\1\1\1\2\1\3\1\4\1\2\22\0\1\1"+
+    "\1\5\1\6\4\0\1\7\6\0\1\10\1\0\1\11"+
+    "\11\12\7\0\32\13\4\0\1\13\1\0\1\14\3\13"+
+    "\1\15\1\16\5\13\1\17\5\13\1\20\1\21\1\22"+
+    "\1\23\5\13\1\0\1\24\10\0\1\3\33\0\1\25"+
+    "\u0186\0\2\3\326\0\u0100\3";
 
   private static int [] zzUnpackcmap_blocks() {
-    int [] result = new int[512];
+    int [] result = new int[1024];
     int offset = 0;
     offset = zzUnpackcmap_blocks(ZZ_CMAP_BLOCKS_PACKED_0, offset, result);
     return result;
@@ -94,11 +95,11 @@ public class Lexer implements java_cup.runtime.Scanner {
   private static final int [] ZZ_ACTION = zzUnpackAction();
 
   private static final String ZZ_ACTION_PACKED_0 =
-    "\1\0\1\1\2\0\2\2\3\3\1\4\3\0\2\3"+
-    "\1\5\1\6\2\3\1\7";
+    "\1\0\1\1\2\0\2\2\3\3\1\4\1\0\1\5"+
+    "\3\0\2\3\1\4\1\6\1\7\2\3\1\10";
 
   private static int [] zzUnpackAction() {
-    int [] result = new int[20];
+    int [] result = new int[23];
     int offset = 0;
     offset = zzUnpackAction(ZZ_ACTION_PACKED_0, offset, result);
     return result;
@@ -123,12 +124,12 @@ public class Lexer implements java_cup.runtime.Scanner {
   private static final int [] ZZ_ROWMAP = zzUnpackRowMap();
 
   private static final String ZZ_ROWMAP_PACKED_0 =
-    "\0\0\0\21\0\42\0\63\0\104\0\125\0\146\0\167"+
-    "\0\210\0\231\0\252\0\273\0\314\0\335\0\356\0\231"+
-    "\0\314\0\377\0\u0110\0\146";
+    "\0\0\0\26\0\54\0\102\0\130\0\156\0\204\0\232"+
+    "\0\260\0\306\0\334\0\362\0\u0108\0\u011e\0\u0134\0\u014a"+
+    "\0\u0160\0\362\0\362\0\u0134\0\u0176\0\u018c\0\204";
 
   private static int [] zzUnpackRowMap() {
-    int [] result = new int[20];
+    int [] result = new int[23];
     int offset = 0;
     offset = zzUnpackRowMap(ZZ_ROWMAP_PACKED_0, offset, result);
     return result;
@@ -151,17 +152,19 @@ public class Lexer implements java_cup.runtime.Scanner {
   private static final int [] ZZ_TRANS = zzUnpacktrans();
 
   private static final String ZZ_TRANS_PACKED_0 =
-    "\1\0\2\2\1\3\1\4\1\0\1\5\1\6\3\7"+
-    "\1\10\3\7\1\11\1\7\1\0\2\2\16\0\2\3"+
-    "\1\0\1\12\15\3\2\13\1\0\1\13\1\0\14\13"+
-    "\5\0\1\14\20\0\1\15\2\6\17\0\13\7\6\0"+
-    "\3\7\1\16\7\7\6\0\7\7\1\17\3\7\25\0"+
-    "\1\20\22\0\2\21\17\0\1\15\1\21\17\0\6\7"+
-    "\1\22\4\7\6\0\12\7\1\23\6\0\10\7\1\23"+
-    "\2\7\6\0\4\7\1\24\6\7";
+    "\1\0\2\2\1\0\1\2\1\0\1\3\1\4\1\0"+
+    "\1\5\1\6\3\7\1\10\3\7\1\11\1\7\1\12"+
+    "\1\13\1\0\2\2\1\0\1\2\21\0\2\3\1\0"+
+    "\3\3\1\14\17\3\2\15\1\0\4\15\1\0\16\15"+
+    "\10\0\1\16\25\0\1\17\2\6\24\0\13\7\13\0"+
+    "\3\7\1\20\7\7\13\0\7\7\1\21\3\7\2\0"+
+    "\2\12\3\0\21\12\5\13\1\22\20\13\35\0\1\23"+
+    "\27\0\2\24\24\0\1\17\1\24\24\0\6\7\1\25"+
+    "\4\7\13\0\12\7\1\26\13\0\10\7\1\26\2\7"+
+    "\13\0\4\7\1\27\6\7\2\0";
 
   private static int [] zzUnpacktrans() {
-    int [] result = new int[289];
+    int [] result = new int[418];
     int offset = 0;
     offset = zzUnpacktrans(ZZ_TRANS_PACKED_0, offset, result);
     return result;
@@ -204,11 +207,11 @@ public class Lexer implements java_cup.runtime.Scanner {
   private static final int [] ZZ_ATTRIBUTE = zzUnpackAttribute();
 
   private static final String ZZ_ATTRIBUTE_PACKED_0 =
-    "\1\0\1\1\2\0\5\1\1\11\3\0\2\1\1\11"+
-    "\4\1";
+    "\1\0\1\1\2\0\6\1\1\0\1\11\3\0\2\1"+
+    "\2\11\4\1";
 
   private static int [] zzUnpackAttribute() {
-    int [] result = new int[20];
+    int [] result = new int[23];
     int offset = 0;
     offset = zzUnpackAttribute(ZZ_ATTRIBUTE_PACKED_0, offset, result);
     return result;
@@ -732,37 +735,42 @@ public class Lexer implements java_cup.runtime.Scanner {
             { /* ignorar */
             }
           // fall through
-          case 8: break;
+          case 9: break;
           case 2:
             { return symbol(sym.L_ENTERO, yytext());
             }
           // fall through
-          case 9: break;
+          case 10: break;
           case 3:
             { return symbol(sym.IDENTIFICADOR, yytext());
             }
           // fall through
-          case 10: break;
-          case 4:
-            { return symbol(sym.L_STRING, yytext());
-            }
-          // fall through
           case 11: break;
-          case 5:
-            { return symbol(sym.L_CHAR, yytext());
+          case 4:
+            { 
             }
           // fall through
           case 12: break;
-          case 6:
-            { return symbol(sym.L_FLOTANTE, yytext());
+          case 5:
+            { return symbol(sym.L_STRING, yytext());
             }
           // fall through
           case 13: break;
-          case 7:
-            { return symbol(sym.BOOLEANO, yytext());
+          case 6:
+            { return symbol(sym.L_CHAR, yytext());
             }
           // fall through
           case 14: break;
+          case 7:
+            { return symbol(sym.L_FLOTANTE, yytext());
+            }
+          // fall through
+          case 15: break;
+          case 8:
+            { return symbol(sym.BOOLEANO, yytext());
+            }
+          // fall through
+          case 16: break;
           default:
             zzScanError(ZZ_NO_MATCH);
         }

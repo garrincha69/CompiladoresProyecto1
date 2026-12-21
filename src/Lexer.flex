@@ -42,6 +42,8 @@ L_FLOTANTE = (0 \. 0) | (0 | [1-9][0-9]*) \. [0-9]* [1-9]
 L_CHAR = '[^'\n\r]' 
 /*Para string todos menos comillas dobles y saltos de líneas*/
 L_STRING = \"[^\"\n\r]*\"
+COMENTARIO_LINEA = \|.*
+COMENTARIO_MULTILINEA = \¡[^!]*\!
 %%
 
 /* ===== COMÚN: espacios en blanco ===== */
@@ -59,6 +61,8 @@ L_STRING = \"[^\"\n\r]*\"
 {BOOLEANO} { return symbol(sym.BOOLEANO, yytext()); }
 {L_CHAR} { return symbol(sym.L_CHAR, yytext()); }
 {L_STRING} { return symbol(sym.L_STRING, yytext()); }
+{COMENTARIO_LINEA} {}
+{COMENTARIO_MULTILINEA} {}
 
 /* ===== BLOQUE A: identificadores ===== */
 {ID}    { return symbol(sym.IDENTIFICADOR, yytext()); }
