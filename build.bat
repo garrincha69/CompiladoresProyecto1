@@ -7,8 +7,7 @@ set CUP=lib\java-cup-11b-20160615.jar
 set CUP_RUNTIME=lib\java-cup-runtime-11b-20160615.jar
 
 echo == Generando Lexer.java con JFlex ==
-java -jar %JFLEX% --nobak -d src src\Lexer.flex || exit /b 1
-
+java -jar %JFLEX% --encoding UTF-8 --nobak -d src src\Lexer.flex || exit /b 1
 echo == Generando Parser.java y sym.java con CUP ==
 java -cp "%CUP%;%CUP_RUNTIME%" java_cup.Main -parser Parser -symbols sym -destdir src src\Parser.cup || exit /b 1
 

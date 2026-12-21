@@ -91,6 +91,34 @@ import java_cup.runtime.Symbol;
 
 /* ===== BLOQUE B: operadores y símbolos ===== */
 
+    /* Asignacion y fin se de sentencia*/
+
+"Ͱ"     { return symbol(sym.ASIGNACION, yytext()); }
+"»"     { return symbol(sym.FIN_EXPRESION, yytext()); }
+","     { return symbol(sym.COMA, yytext()); }
+
+
+    /*Bloques*/
+
+"¿"     { return symbol(sym.BLOQUE_ABRE, yytext()); }
+"?"     { return symbol(sym.BLOQUE_CIERRA, yytext()); }
+
+    /*Parentesis e indices*/
+
+"є"     { return symbol(sym.PAREN_ABRE, yytext()); }
+"э"     { return symbol(sym.PAREN_CIERRA, yytext()); }
+"ʃ"     { return symbol(sym.INDICE_ABRE, yytext()); }
+"ʅ"     { return symbol(sym.INDICE_CIERRA, yytext()); }
+
+
+
+    /*Logicos*/
+
+"λ"     { return symbol(sym.AND, yytext()); }
+"θ"     { return symbol(sym.OR, yytext()); }
+"Σ"     { return symbol(sym.NEGACION, yytext()); }
+
+
 
 /* ===== BLOQUE A: identificadores ===== */
 
