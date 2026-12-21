@@ -34,3 +34,4 @@ echo "== Listo =="
 #Para ejecutar:
 #Primera vez se debe dar permisos, para ello se hace: chmod +x build.sh 
 #Primera vez y todas las demas se ejecuta: ./build.sh  
+#Luego para correr el proyecto java -cp "bin:lib/java-cup-runtime-11b-20160615.jar" Main prueba.txt

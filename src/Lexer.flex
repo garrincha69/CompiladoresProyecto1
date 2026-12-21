@@ -35,6 +35,8 @@ import java_cup.runtime.Symbol;
 /* ===== MACROS (definiciones regulares) ===== */
 
 ID = [a-zA-Z_][a-zA-Z0-9_]*
+L_ENTERO = 0|[1-9][0-9]*
+L_FLOTANTE = (0 \. 0) | (0 | [1-9][0-9]*) \. [0-9]* [1-9]
 %%
 
 /* ===== COMÚN: espacios en blanco ===== */
@@ -50,7 +52,8 @@ ID = [a-zA-Z_][a-zA-Z0-9_]*
 {ID}    { return symbol(sym.IDENTIFICADOR, yytext()); }
 
 /* ===== BLOQUE A: literales ===== */
-
+{L_ENTERO} { return symbol(sym.L_ENTERO, yytext()); }
+{L_FLOTANTE} { return symbol(sym.L_FLOTANTE, yytext()); }
 
 /* ===== BLOQUE A: comentarios ===== */
 
