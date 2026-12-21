@@ -4,3 +4,7 @@ var_3 0.50
 var_4 0.034
 var_5 142.703
 VAR6 0.0
+true
+false
+'a'
+"hola"

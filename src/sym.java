@@ -50,6 +50,7 @@ public class sym {
   public static final int ELSE = 11;
   public static final int MAYOR_IGUAL = 30;
   public static final int END = 16;
+  public static final int BOOLEANO = 51;
   public static final int GLOB = 2;
   public static final int MENOR_IGUAL = 31;
   public static final int DIVISION = 22;
@@ -108,7 +109,8 @@ public class sym {
   "L_ENTERO",
   "L_FLOTANTE",
   "L_CHAR",
-  "L_STRING"
+  "L_STRING",
+  "BOOLEANO"
   };
 }
 

@@ -33,10 +33,15 @@ import java_cup.runtime.Symbol;
 %}
 
 /* ===== MACROS (definiciones regulares) ===== */
-
+/*TO-DO: Preguntar si esta es la palabra reservada para boolenos*/
+BOOLEANO = (true) | (false)
 ID = [a-zA-Z_][a-zA-Z0-9_]*
 L_ENTERO = 0|[1-9][0-9]*
 L_FLOTANTE = (0 \. 0) | (0 | [1-9][0-9]*) \. [0-9]* [1-9]
+/*Para char: Unico caracter cualquiera menos comilla simple y saltos de linea*/
+L_CHAR = '[^'\n\r]' 
+/*Para string todos menos comillas dobles y saltos de líneas*/
+L_STRING = \"[^\"\n\r]*\"
 %%
 
 /* ===== COMÚN: espacios en blanco ===== */
@@ -48,12 +53,15 @@ L_FLOTANTE = (0 \. 0) | (0 | [1-9][0-9]*) \. [0-9]* [1-9]
 /* ===== BLOQUE B: operadores y símbolos ===== */
 
 
-/* ===== BLOQUE A: identificadores ===== */
-{ID}    { return symbol(sym.IDENTIFICADOR, yytext()); }
-
 /* ===== BLOQUE A: literales ===== */
 {L_ENTERO} { return symbol(sym.L_ENTERO, yytext()); }
 {L_FLOTANTE} { return symbol(sym.L_FLOTANTE, yytext()); }
+{BOOLEANO} { return symbol(sym.BOOLEANO, yytext()); }
+{L_CHAR} { return symbol(sym.L_CHAR, yytext()); }
+{L_STRING} { return symbol(sym.L_STRING, yytext()); }
+
+/* ===== BLOQUE A: identificadores ===== */
+{ID}    { return symbol(sym.IDENTIFICADOR, yytext()); }
 
 /* ===== BLOQUE A: comentarios ===== */
 
