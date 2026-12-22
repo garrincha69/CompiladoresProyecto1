@@ -1,3 +1,18 @@
+/*
+ * Objetivo: declarar los terminales del lenguaje para que CUP genere la
+ *           clase sym, que usa el Lexer. La gramática se escribe en el
+ *           proyecto 2 (análisis sintáctico).
+ * Restricciones: los nombres deben coincidir con los usados en Lexer.flex.
+ *
+ * DECISIONES DE DISEÑO (provisionales, sujetas a cambio)
+ * - Tipos: entero = cant, flotante = rom, booleano = bul, char = chant, string = cad
+ * - Switch: caso = caso, caso por defecto = casof
+ * - Relacionales: menor = <, menor o igual = <=, mayor = >, mayor o igual = >=,
+ *                 igual = ==, diferente = <>
+ * - Literales booleanos: true y false.
+ * - El lenguaje distingue mayúsculas de minúsculas.
+ * - "exit when" y "end loop" se reconocen como dos tokens cada uno.
+ */
 
 import java_cup.runtime.*;
 
@@ -5,6 +20,9 @@ import java_cup.runtime.*;
 terminal GLOB, LOC, GIFT, NAVIDAD, COAL, SHOW, GET;
 terminal IF, ELIF, ELSE, SWITCH, LOOP, EXIT, WHEN, END, RETURN, BREAK;
 
+/* Tipos de datos y palabras del switch (ver decisiones de diseño) */
+terminal T_ENTERO, T_FLOTANTE, T_BOOLEANO, T_CHAR, T_STRING;
+terminal CASO, DEFECTO;
 
 /* ---------- Operadores aritméticos ---------- */
 terminal SUMA, RESTA, MULTIPLICACION, DIVISION, DIVISION_ENTERA;
