@@ -23,6 +23,8 @@ public class Main {
                 s = lexer.next_token();
             }
         }
+        ManejadorErrorLexico.reportarErrores();
+        
     }
     
     

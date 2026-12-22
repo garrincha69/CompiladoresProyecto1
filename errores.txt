@@ -1,0 +1,6 @@
+Error de sintáxis: [Char mal formado] lexema incorrecto 'asf en línea 5 columna 1
+Error de sintáxis: [String sin cerrar] lexema incorrecto "asdfa en línea 10 columna 1
+Error de sintáxis: [Identificador  o número inválido] lexema incorrecto 143ad en línea 15 columna 1
+Error de sintáxis: [Flotante incompleto] lexema incorrecto 32. en línea 22 columna 1
+Error de sintáxis: [Comentario sin cerrar] lexema incorrecto ¡ en línea 26 columna 1
+Errores léxicos 5

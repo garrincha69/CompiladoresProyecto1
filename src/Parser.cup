@@ -26,7 +26,7 @@ terminal PAREN_ABRE, PAREN_CIERRA;
 terminal IDENTIFICADOR;
 terminal L_ENTERO, L_FLOTANTE, L_CHAR, L_STRING;
 /* PROVISIONAL: literales booleanos (falta definir cómo se escriben) */
-terminal BOOLEANO;
+terminal L_BOOLEAN;
 
 /* ---------- Gramática ---------- */
 

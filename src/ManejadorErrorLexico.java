@@ -17,10 +17,8 @@ public class ManejadorErrorLexico {
 
     //
     static void reportarErrores(){
-        try {
-            //Obtener el archivo donde se reportan los errores léxicos
-            PrintWriter pWritter = new PrintWriter(new File(ARCHIVO_ERROR), "UTF-8");
-        
+         //Obtener el archivo donde se reportan los errores léxicos
+        try (PrintWriter pWritter = new PrintWriter(new File(ARCHIVO_ERROR), "UTF-8")){                            
             //Proceso de escritura de errores
             if (errores.isEmpty()){
                 pWritter.println("No hay errores léxicos");
@@ -29,14 +27,12 @@ public class ManejadorErrorLexico {
                     pWritter.println(error.toString());
                 }
             }
-            
-        } catch (FileNotFoundException e) {
-            System.err.println("No existe el archivo para manejar errores");
-            e.printStackTrace();
-        } catch (UnsupportedEncodingException e) {
-            System.err.println("Error encoding");
-            e.printStackTrace();
-        }
+            pWritter.println("Errores léxicos " + errores.size());
+                       
+        } catch (FileNotFoundException | UnsupportedEncodingException e) {
+        System.err.println("No se pudo escribir " + ARCHIVO_ERROR);
+        e.printStackTrace();
+    }
     }
     
 }
