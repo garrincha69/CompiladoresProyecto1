@@ -61,69 +61,6 @@ Salto_linea = \r|\n|\r\n
 
 /* ===== BLOQUE B: palabras reservadas ===== */
 
-
-/* ===== BLOQUE B: operadores y símbolos ===== */
-
-
-/* ===== BLOQUE A: literales ===== */
-{L_ENTERO} { return symbol(sym.L_ENTERO, yytext()); }
-{L_FLOTANTE} { return symbol(sym.L_FLOTANTE, yytext()); }
-{L_BOOLEAN} { return symbol(sym.L_BOOLEAN, yytext()); }
-{L_CHAR} { return symbol(sym.L_CHAR, yytext()); }
-{L_STRING} { return symbol(sym.L_STRING, yytext()); }
-{COMENTARIO_LINEA} {}
-{COMENTARIO_MULTILINEA} {}
-
-/* ===== BLOQUE A: identificadores ===== */
-{ID}    { return symbol(sym.IDENTIFICADOR, yytext()); }
-
-
-
-/* ===== ERRORES (A, Fase 2): siempre de último ===== */
-/*Identificadores o numeros mal formados, Puede que numeros mal formados sean registrados con este error*/
-<YYINITIAL> [0-9]+[a-zA-Z_]+ {reportarError("Identificador  o número inválido"); yybegin(PANICO);}
-
-/*Flotante mal formado*/
-<YYINITIAL> [0-9]+"." {reportarError("Flotante incompleto"); yybegin(PANICO);}
-
-/*Char mal formado*/
-<YYINITIAL> '[^'\n\r]*    { reportarError("Char mal formado"); yybegin(PANICO); }
-
-/*String con comillas abiertas*/
-<YYINITIAL> \"[^\"\n\r]*    { reportarError("String sin cerrar"); yybegin(PANICO); }
-
-/*Comentario multilinea sin cerrar*/
-<YYINITIAL> "¡"            { lineaCom = yyline + 1; colCom = yycolumn + 1;
-                             yybegin(COMENTARIO_ML); }
-/*Caracter invalido*/
-<YYINITIAL> [^] { reportarError("Carácter no reconocido"); yybegin(PANICO); }
-
-
-/*Estado  */                           
-<COMENTARIO_ML> {
-    "!"                    { yybegin(YYINITIAL); }
-    [^!]+                  { }
-    <<EOF>>                { ManejadorErrorLexico.agregarError("¡", "Comentario sin cerrar", lineaCom, colCom);
-                             /*Resetear estado  */  
-                             yybegin(YYINITIAL);
-                             return new java_cup.runtime.Symbol(sym.EOF); }
-}
-
-
-/*Estado base para el comportamiento de todos los errores*/
-<PANICO> {
-    /*Si llego al final de la linea se reinicia el estado*/
-    {Salto_linea}                { yybegin(YYINITIAL); }
-    /*Si hay contenido en la linea se descarta*/
-    [^\r\n]+               { }
-    /*Si llego al final del archivo*/
-    <<EOF>>                { yybegin(YYINITIAL);
-                             return new java_cup.runtime.Symbol(sym.EOF); }
-}
-
-
-/* ===== BLOQUE B: palabras reservadas ===== */
-
     /* Declaración de variables */
 "glob"      { return symbol(sym.GLOB, yytext()); }
 "loc"       { return symbol(sym.LOC, yytext()); }
@@ -213,15 +150,58 @@ Salto_linea = \r|\n|\r\n
 "=="         { return symbol(sym.IGUAL, yytext()); }
 "<>"        { return symbol(sym.DIFERENTE, yytext()); }
 
+/* ===== BLOQUE A: literales ===== */
+{L_ENTERO} { return symbol(sym.L_ENTERO, yytext()); }
+{L_FLOTANTE} { return symbol(sym.L_FLOTANTE, yytext()); }
+{L_BOOLEAN} { return symbol(sym.L_BOOLEAN, yytext()); }
+{L_CHAR} { return symbol(sym.L_CHAR, yytext()); }
+{L_STRING} { return symbol(sym.L_STRING, yytext()); }
+{COMENTARIO_LINEA} {}
+{COMENTARIO_MULTILINEA} {}
 
 /* ===== BLOQUE A: identificadores ===== */
+{ID}    { return symbol(sym.IDENTIFICADOR, yytext()); }
 
-
-/* ===== BLOQUE A: literales ===== */
-
-
-/* ===== BLOQUE A: comentarios ===== */
 
 
 /* ===== ERRORES (A, Fase 2): siempre de último ===== */
+/*Identificadores o numeros mal formados, Puede que numeros mal formados sean registrados con este error*/
+<YYINITIAL> [0-9]+[a-zA-Z_]+ {reportarError("Identificador  o número inválido"); yybegin(PANICO);}
 
+/*Flotante mal formado*/
+<YYINITIAL> [0-9]+"." {reportarError("Flotante incompleto"); yybegin(PANICO);}
+
+/*Char mal formado*/
+<YYINITIAL> '[^'\n\r]*    { reportarError("Char mal formado"); yybegin(PANICO); }
+
+/*String con comillas abiertas*/
+<YYINITIAL> \"[^\"\n\r]*    { reportarError("String sin cerrar"); yybegin(PANICO); }
+
+/*Comentario multilinea sin cerrar*/
+<YYINITIAL> "¡"            { lineaCom = yyline + 1; colCom = yycolumn + 1;
+                             yybegin(COMENTARIO_ML); }
+/*Caracter invalido*/
+<YYINITIAL> [^] { reportarError("Carácter no reconocido"); yybegin(PANICO); }
+
+
+/*Estado  */
+<COMENTARIO_ML> {
+    "!"                    { yybegin(YYINITIAL); }
+    [^!]+                  { }
+    <<EOF>>                { ManejadorErrorLexico.agregarError("¡", "Comentario sin cerrar", lineaCom, colCom);
+                             /*Resetear estado  */
+                             yybegin(YYINITIAL);
+                             return new java_cup.runtime.Symbol(sym.EOF); }
+}
+
+
+/*Estado base para el comportamiento de todos los errores*/
+<PANICO> {
+    /*Si llego al final de la linea se reinicia el estado*/
+    {Salto_linea}                { yybegin(YYINITIAL); }
+    /*Si hay contenido en la linea se descarta*/
+    [^\r\n]+               { }
+    /*Si llego al final del archivo*/
+    <<EOF>>                { yybegin(YYINITIAL);
+                             return new java_cup.runtime.Symbol(sym.EOF); }
+}
