@@ -17,6 +17,7 @@ public class sym {
   public static final int INDICE_CIERRA = 43;
   public static final int L_FLOTANTE = 48;
   public static final int PAREN_CIERRA = 45;
+  public static final int L_BOOLEAN = 51;
   public static final int IDENTIFICADOR = 46;
   public static final int AND = 34;
   public static final int IGUAL = 32;
@@ -108,7 +109,8 @@ public class sym {
   "L_ENTERO",
   "L_FLOTANTE",
   "L_CHAR",
-  "L_STRING"
+  "L_STRING",
+  "L_BOOLEAN"
   };
 }
 
