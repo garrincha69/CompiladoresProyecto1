@@ -1,0 +1,16 @@
+﻿3683a04 | jafeth | 2026-12-22 | corregir orden de reglas tras el merge (reservadas y s├¡mbolos antes de ID y errores)
+b7883a4 | xBryx | 2026-12-22 | Squashed commit of the following:
+5f3d7e7 | xBryx | 2026-12-22 | Manejo de errores
+a6246bf | jafeth | 2026-12-21 | simbolos y operadores con decisiones provisionales sobre los tipos de datos
+c3bb4d1 | jafeth | 2026-12-21 | simbolos y operadores
+1e293a4 | jafeth | 2026-12-21 | Palabras reservadas
+5588f29 | xBryx | 2026-12-21 | V1 Manejo de errores
+4992558 | xBryx | 2026-12-20 | Comentarios
+a183c60 | xBryx | 2026-12-20 | Booleano Char y string
+b2d4e89 | xBryx | 2026-12-20 | Enteros y flotantes
+ac9fbed | xBryx | 2026-12-20 | Main
+2b29436 | xBryx | 2026-12-20 | Build,sh
+c187cce | xBryx | 2026-12-19 | Squashed commit of the following:
+8567d6a | jafeth | 2026-12-19 | Esqueleto inicial: Lexer.flex, Parser.cup, build.bat y archivos generados
+d31fab9 | xBryx | 2026-12-19 | Configuraci├│n Inicial
+89adfe4 | garrincha69 | 2026-12-18 | Initial commit
